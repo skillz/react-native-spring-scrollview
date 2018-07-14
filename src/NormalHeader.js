@@ -8,7 +8,7 @@
  */
 
 import React from "react";
-import { RefreshHeader, Status } from "./RefreshHeader";
+import { RefreshHeader, HeaderStatus } from "./RefreshHeader";
 import {
   ActivityIndicator,
   Animated,
@@ -18,7 +18,7 @@ import {
 } from "react-native";
 
 export class NormalHeader extends RefreshHeader {
-  onStateChange(oldStatus: Status, newStatus: Status) {
+  onStateChange(oldStatus: HeaderStatus, newStatus: HeaderStatus) {
     // if (newStatus === "waiting" || newStatus === "refreshing") {
     this.setState({ status: newStatus });
     // }
@@ -55,8 +55,8 @@ export class NormalHeader extends RefreshHeader {
               rotate: this.props.offset.interpolate({
                 inputRange: [
                   0,
+                  this.props.maxHeight-50,
                   this.props.maxHeight,
-                  this.props.maxHeight + 60,
                   Number.MAX_SAFE_INTEGER
                 ],
                 outputRange: ["0deg", "0deg", "180deg", "180deg"]
