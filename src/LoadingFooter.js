@@ -20,7 +20,7 @@ export class LoadingFooter extends React.Component<FooterPropType, FooterStateTy
   }
 
   static getDerivedStateFromProps(nextProps: FooterPropType) {
-    if (nextProps.allLoaded) return { status: 'allLoaded' };
+    if (nextProps.allLoaded) return {status: 'allLoaded'};
     return {};
   }
 
