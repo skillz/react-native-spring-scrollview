@@ -13,15 +13,15 @@
   "author": "bolan9999 <shanshang130@gmail.com>",
   "license": "MIT",
   "peerDependencies": {
-    "react": "17.0.1",
-    "react-native": "0.65.1",
+    "react": "^17.0.1",
+    "react-native": "^0.65.1",
     "lottie-react-native": "latest"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.15.5",
     "lottie-react-native": "git://github.com/skillz/lottie-react-native.git#3bf1b7c2486bdb5009d850e16e0ba8b867c25fdb",
-    "react": "17.0.1",
-    "react-native": "0.65.1"
+    "react": "^17.0.1",
+    "react-native": "^0.65.1"
   },
   "devDependencies": {
     "@babel/core": "^7.12.9",
