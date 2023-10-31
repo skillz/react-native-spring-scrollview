@@ -1,28 +1,32 @@
 buildscript {
+
     repositories {
         google()
-        jcenter()
         mavenCentral()
-        maven { url 'http://nexus.skillz.com/content/groups/public' }
+        maven {
+            url 'http://nexus.skillz.com/content/groups/public'
+            allowInsecureProtocol = true
+        }
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.6.4'
-        classpath 'de.undercouch:gradle-download-task:3.4.3'
-        classpath 'com.google.gms:google-services:4.3.0'
-        classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
+        classpath 'com.android.tools.build:gradle:8.1.2'
+        classpath 'de.undercouch:gradle-download-task:4.1.1'
+        classpath 'com.google.gms:google-services:4.4.0'
+        classpath 'net.sf.proguard:proguard-gradle:6.1.1'
+        classpath 'com.facebook.react:react-native-gradle-plugin'
     }
 }
 
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 29
-    buildToolsVersion '29.0.0'
+    namespace "com.bolan9999"
+    compileSdkVersion 34
 
     defaultConfig {
         minSdkVersion 19
-        targetSdkVersion 29
+        targetSdkVersion 34
         versionCode 1
         versionName VERSION_NAME
     }
@@ -30,8 +34,19 @@ android {
         abortOnError false
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    ndkVersion = "23.1.7779620"
+
+    buildTypes {
+        debug {
+            
+        }
+        release {
+
+        }
     }
 }
 
@@ -40,14 +55,12 @@ repositories {
     mavenCentral()
     maven {
         url 'http://nexus.skillz.com/content/groups/public'
+        allowInsecureProtocol = true
     }
-
-    jcenter()
-    flatDir { dirs 'libs', '../../node_modules' }
 }
 
 dependencies {
-    implementation 'com.facebook.react:react-native:0.65.1' // Skillz' react-native-v8 aar
+    implementation("com.facebook.react:react-android:0.72.6")
 }
 
 apply from: 'release.gradle'

@@ -1,4 +1,4 @@
-apply plugin: 'com.github.dcendents.android-maven'
+apply plugin: 'maven-publish'
 apply plugin: 'signing'
 
 def configureReactNativePom(def pom) {
@@ -37,10 +37,18 @@ def configureReactNativePom(def pom) {
     }
 }
 
+def getRepositoryUsername() {
+    return hasProperty('nexusUsername') ? property('nexusUsername') : ''
+}
+
+def getRepositoryPassword() {
+    return hasProperty('nexusPassword') ? property('nexusPassword') : ''
+}
+
 afterEvaluate { project ->
 
     task androidSourcesJar(type: Jar) {
-        classifier = 'sources'
+        archiveClassifier = 'sources'
         from android.sourceSets.main.java.srcDirs
         include '**/*.java'
     }
@@ -65,36 +73,44 @@ afterEvaluate { project ->
     group = GROUP
 
     signing {
-        required { gradle.taskGraph.hasTask('uploadArchives') }
-
         sign configurations.archives
     }
 
-    uploadArchives {
-        configuration = configurations.archives
 
-        repositories.mavenDeployer {
-            beforeDeployment {
-                MavenDeployment deployment -> signing.signPom(deployment)
+
+    publishing {
+        publications {
+            release(MavenPublication) {
+                //from components.androidRelease
+
+                groupId = "com.react-native-spring-scrollview"
+                artifactId = POM_ARTIFACT_ID
+                version = VERSION_NAME
+
+
+                pom.withXml {
+                    def dependenciesNode = asNode().appendNode('dependencies')
+                    configurations.implementation.allDependencies.each {
+                        def dependencyNode = dependenciesNode.appendNode('dependency')
+                        dependencyNode.appendNode('groupId', it.group)
+                        dependencyNode.appendNode('artifactId', it.name)
+                        dependencyNode.appendNode('version', it.version)
+                    }
+                }
             }
-
-            repository(url: 'http://nexus.skillz.com/content/repositories/thirdparty/') {
-                authentication(userName: "garbage", password: "garbage")
-            }
-
-            configureReactNativePom pom
         }
-    }
-
-    task installArchives(type: Upload) {
-        configuration = configurations.archives
-
-        repositories.mavenDeployer {
-
-            repository url: "file://${projectDir}/../android"
-
-            configureReactNativePom pom
-
+        repositories {
+            maven {
+                credentials {
+                    username getRepositoryUsername()
+                    password getRepositoryPassword()
+                }
+                if (project.version.endsWith("-SNAPSHOT")) {
+                    url "https://nexus.skillz.com/content/repositories/snapshots"
+                } else {
+                    url "https://nexus.skillz.com/content/repositories/releases/"
+                }
+            }
         }
     }
 }
